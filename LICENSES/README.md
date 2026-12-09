@@ -7,6 +7,7 @@ column matches the `license` field in `manifest.json` verbatim.
 | Binary | License | Upstream Source Repo | Notes |
 |--------|---------|----------------------|-------|
 | chdman | GPL-2.0-or-later OR BSD-3-Clause | [OpenROMs/chdman](https://github.com/OpenROMs/chdman) | Standalone MAME 0.289 extraction (upstream [mamedev/mame](https://github.com/mamedev/mame)) |
+| chdman-simd | GPL-2.0-or-later OR BSD-3-Clause | [OpenROMs/chdman-simd](https://github.com/OpenROMs/chdman-simd) | Optional x86_64 SIMD build of the MAME 0.289 extraction with the `ClausValcaTD/chdman-simd` patchset |
 | ecm | GPL-2.0-only | [OpenROMs/ecm](https://github.com/OpenROMs/ecm) | Upstream project `kidoz/ecm`, released as `OpenROMs/ecm` |
 | unecm | GPL-2.0-only | [OpenROMs/ecm](https://github.com/OpenROMs/ecm) | Same upstream project as `ecm` |
 | maxcso | ISC | [unknownbrackets/maxcso](https://github.com/unknownbrackets/maxcso) | Upstream ISC license |

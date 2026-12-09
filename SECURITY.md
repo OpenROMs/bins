@@ -33,6 +33,7 @@ Each workflow requests only the scopes it needs:
 | `publish-sourceforge.yml` | `contents: write`, `pull-requests: write` | Commit manifest updates and open the manifest PR |
 | `fetch_android_bins.yml` | `contents: write`, `pull-requests: write` | Call `publish-sourceforge.yml` |
 | `update-chdman.yml` | `contents: write`, `pull-requests: write` | Call `publish-sourceforge.yml` |
+| `update-chdman-simd.yml` | `contents: write`, `pull-requests: write` | Publish the optional x86_64 SIMD asset and open the manifest PR |
 | `update-binary.yml` | `contents: write`, `pull-requests: write` | Call `publish-sourceforge.yml` |
 | `purge-history.yml` | `contents: write` | Force-push rewritten history to remove committed binaries |
 

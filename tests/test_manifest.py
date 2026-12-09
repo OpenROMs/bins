@@ -230,7 +230,7 @@ def test_live_manifest_tracks_only_core_tools():
     with open(MANIFEST_PATH, "r", encoding="utf-8") as f:
         manifest = json.load(f)
     assert set(manifest["tools"]) == {
-        "chdman", "ecm", "maxcso", "nodtool", "unecm", "xdelta3"
+        "chdman", "chdman-simd", "ecm", "maxcso", "nodtool", "unecm", "xdelta3"
     }
 
 
