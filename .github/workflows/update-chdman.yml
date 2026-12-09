@@ -4,9 +4,9 @@ on:
   workflow_dispatch:
     inputs:
       ref:
-        description: "OpenROMs/chdman release tag e.g. v1.0.0"
+        description: "OpenROMs/chdman release tag e.g. v1.0.1"
         required: true
-        default: "v1.0.0"
+        default: "v1.0.1"
       dry_run:
         description: "Dry run publish to SourceForge"
         type: boolean
