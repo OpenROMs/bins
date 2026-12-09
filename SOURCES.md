@@ -8,7 +8,7 @@ commit SHAs, provenance, toolchains and patches for every binary tracked in
 
 | Tool | Version | Upstream Repo | Provenance | Source Ref | Source Commit | Toolchain | Patches | Notes |
 |------|------|------|------|------|------|------|------|------|
-| chdman | 1.0.0 | https://github.com/OpenROMs/chdman | upstream-release | v1.0.0 | unknown | unknown | unknown | standalone MAME 0.289 extraction; the binary reports 'mame0289 (91ef595, standalone extraction)' |
+| chdman | 1.0.1 | https://github.com/OpenROMs/chdman | upstream-release | v1.0.1 | 6182b24d7493e13342f09c2b6df13411cabc2317 | unknown | unknown | standalone MAME 0.289 extraction; the binary reports 'mame0289 (91ef595, standalone extraction)' |
 | chdman-simd | 1.0.0 | https://github.com/OpenROMs/chdman-simd | upstream-release | v1.0.0 | fe0b45ac6959daa293aada53a51376195721deb9 | GCC 13.3.0, Clang 16.0.0, MSVC 19.44 | unknown | opt-in Turbo CHD backend for OpenROM SIMD Mode; never part of the default/minimal install and not published for ARM64 |
 | ecm | 1.3.4 | https://github.com/OpenROMs/ecm | upstream-release | v1.3.4 | unknown | unknown | unknown | unknown |
 | maxcso | 1.13.0 | https://github.com/unknownbrackets/maxcso | upstream-release | unknown | unknown | unknown | unknown | unknown |
