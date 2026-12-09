@@ -2,10 +2,10 @@
   "format_version": 1,
   "tools": {
     "chdman": {
-      "version": "mame0289",
+      "version": "1.0.0",
       "license": "GPL-2.0-or-later OR BSD-3-Clause",
-      "upstream_repo": "https://github.com/mamedev/mame",
-      "provenance": "npm-package",
+      "upstream_repo": "https://github.com/OpenROMs/chdman",
+      "provenance": "upstream-release",
       "platforms": {
         "android/arm64-v8a": {
           "path": "android/arm64-v8a/chdman",
@@ -13,98 +13,98 @@
           "size": 1773448,
           "executable": true,
           "status": "ok",
-          "same_as": "linux/arm64/chdman"
+          "note": "static MAME 0.289 build retained; the OpenROMs/chdman linux/arm64 binary is dynamically linked and cannot run on Android"
         },
         "linux/arm64": {
           "path": "linux/arm64/chdman",
-          "sha256": "a9e899dcfcb7c7657c5811b6fa68a4e5ed5ea0d748a06c1096d9cfe0f88fe571",
-          "size": 1773448,
+          "sha256": "87218f2527a8823bcf54de2fc80dd4bc980265c1eab71873389550615f06c6ae",
+          "size": 2542672,
           "executable": true,
           "status": "ok"
         },
         "linux/x86_64": {
           "path": "linux/x86_64/chdman",
-          "sha256": "79d48f33dea05574490b57d63df78afd5573a1b9596db16cd745d4c9cbd7a09b",
-          "size": 1888216,
+          "sha256": "3ed81bee830f25002a42e6e99cce2ee21814dca180f5898d6a7a593ff7701352",
+          "size": 3132816,
           "executable": true,
           "status": "ok"
         },
         "macos/arm64": {
           "path": "macos/arm64/chdman",
-          "sha256": "0ef47d3b7c928a5d36731ae79327dd92272413fa70921356ef55058b80b0fc00",
-          "size": 879144,
+          "sha256": "2c7c4c702c04d47c3936f669335eb9711fc8f1189e83f282c391f51d141d64ff",
+          "size": 2156568,
           "executable": true,
           "status": "ok"
         },
         "macos/x86_64": {
           "path": "macos/x86_64/chdman",
-          "sha256": "e4e5674283c0b17d31351df6298ea011a1c8bcecd28413720dbf8d928172791f",
-          "size": 966536,
+          "sha256": "928d9a91790d3b337ba68fc384f767a31df4c7311d6bec436b1d677c36ca21c9",
+          "size": 2331080,
           "executable": true,
           "status": "ok"
         },
         "windows/x86_64": {
           "path": "windows/x86_64/chdman.exe",
-          "sha256": "61f0ff27f80e1a625a8666acb6d78757c269197f88b066617d5909a382ba1327",
-          "size": 1433088,
+          "sha256": "4f22107b7a7f18b4dcafd9fcd09f6391803d3fdf350fcc97b43a910d98629012",
+          "size": 1611264,
           "executable": true,
           "status": "ok"
         }
       },
-      "npm_package": "@emmercm/chdman-*"
+      "source_ref": "v1.0.0",
+      "note": "standalone MAME 0.289 extraction; the binary reports 'mame0289 (91ef595, standalone extraction)'"
     },
     "ecm": {
-      "version": "2.0.0",
+      "version": "1.3.4",
       "license": "GPL-2.0-only",
-      "upstream_repo": "https://github.com/kidoz/ecm",
+      "upstream_repo": "https://github.com/OpenROMs/ecm",
       "provenance": "upstream-release",
-      "version_check": "skip",
-      "note": "Binary self-reports ECM format v2.0.0; kidoz/ecm release tags are 1.x (latest v1.3.4) and its version string is the project version, so 2.0.0 is a different build lineage and is not comparable.",
       "platforms": {
         "android/arm64-v8a": {
           "path": "android/arm64-v8a/ecm",
-          "sha256": "2f89f0181b7ddbd6009b9e0aa37c802903ffe372630fa13f1778b2c6bf6d815a",
-          "size": 72976,
+          "sha256": "3b96f07adafd603b1d4fa25f7edcb88c95890f59c611ea33853e5d712ac8ec14",
+          "size": 713040,
           "executable": true,
           "status": "ok",
-          "same_as": "linux/arm64/ecm"
+          "note": "static aarch64 build from OpenROMs/ecm v1.3.4; the linux/arm64 release binary is dynamically linked and cannot run on Android"
         },
         "linux/arm64": {
           "path": "linux/arm64/ecm",
-          "sha256": "2f89f0181b7ddbd6009b9e0aa37c802903ffe372630fa13f1778b2c6bf6d815a",
-          "size": 72976,
+          "sha256": "4353d545118be900da6385a2c32f19e9d43be761aae31fbb3e3a12f96806ff79",
+          "size": 73816,
           "executable": true,
           "status": "ok"
         },
         "linux/x86_64": {
           "path": "linux/x86_64/ecm",
-          "sha256": "bb1bb971985fed6a8d92a2e8bebd6a41cfaa775879b462636dd25c78fba06b42",
-          "size": 21984,
+          "sha256": "b96ab5a109f1821aed51aa6eb0233d2986672c65ca43c8aba8cd1310dd35d46a",
+          "size": 31440,
           "executable": true,
           "status": "ok"
         },
         "macos/arm64": {
           "path": "macos/arm64/ecm",
-          "sha256": "8eb577701167b22a4bd8226475a653a831d01e9aa4204e3d6468acea3e8bb3e5",
-          "size": 51776,
+          "sha256": "918ad7a71cb6ff0ba052889f3144bdb9a298257826c97ac61e1bd58c9cd7ba49",
+          "size": 69584,
           "executable": true,
           "status": "ok"
         },
         "macos/x86_64": {
           "path": "macos/x86_64/ecm",
-          "sha256": "114079a1b564d487adea99d0c30f505709158f10f7033dd0d765c1f7fc16784e",
-          "size": 22568,
+          "sha256": "9b002ae61a093adb733b1a79bbf1115cb1faf8ca6b28e260778f3dcc21c1f2d9",
+          "size": 36336,
           "executable": true,
           "status": "ok"
         },
         "windows/x86_64": {
           "path": "windows/x86_64/ecm.exe",
-          "sha256": "d49e12f3ebb6d75ed59d95368ed323f7ab2b0f5351e42fd7417ff43593cacb81",
-          "size": 8192,
+          "sha256": "fa2619e83c9c722e43cce35def3461700c3dd448f5e6c5795c8ca82b8f85482d",
+          "size": 192000,
           "executable": true,
           "status": "ok"
         }
-      }
+      },
+      "source_ref": "v1.3.4"
     },
     "maxcso": {
       "version": "1.13.0",
@@ -201,105 +201,102 @@
     },
     "unecm": {
       "license": "GPL-2.0-only",
-      "upstream_repo": "https://github.com/kidoz/ecm",
+      "upstream_repo": "https://github.com/OpenROMs/ecm",
       "provenance": "upstream-release",
       "version_alias_of": "ecm",
       "note": "version taken from ecm (same upstream project)",
       "platforms": {
         "android/arm64-v8a": {
           "path": "android/arm64-v8a/unecm",
-          "sha256": "83b60edf4765e92f321e587f0db51c7525ccc5b5d83251e96cc1c6c3d13426de",
-          "size": 72576,
+          "sha256": "a3f54c931de9f748791ce4824d97f42b0d345c0bcfa7ac311e932891f3e51415",
+          "size": 712880,
           "executable": true,
           "status": "ok",
-          "same_as": "linux/arm64/unecm"
+          "note": "static aarch64 build from OpenROMs/ecm v1.3.4; the linux/arm64 release binary is dynamically linked and cannot run on Android"
         },
         "linux/arm64": {
           "path": "linux/arm64/unecm",
-          "sha256": "83b60edf4765e92f321e587f0db51c7525ccc5b5d83251e96cc1c6c3d13426de",
-          "size": 72576,
+          "sha256": "1beb6f7832bacf3e0610a1f872961ce88365d38a5ac01dcd997a363721f504eb",
+          "size": 73544,
           "executable": true,
           "status": "ok"
         },
         "linux/x86_64": {
           "path": "linux/x86_64/unecm",
-          "sha256": "5b5f1077fcd0fdbd105a5edc95c3e580ab4291242936a40677554e8458fdc5af",
-          "size": 21736,
+          "sha256": "87be49cc4c488064824324eaea4ba58b759adda3ad30835ed9ee6d4e2377959e",
+          "size": 31152,
           "executable": true,
           "status": "ok"
         },
         "macos/arm64": {
           "path": "macos/arm64/unecm",
-          "sha256": "99eafff431f343f352a24cf5dafe5ef43c8b67178e0f4249b3fdcdaf2067ed4b",
-          "size": 51640,
+          "sha256": "05de28fd927049c65dff803ac315fc0d280973462abb794a8318ec7af57e97ad",
+          "size": 69512,
           "executable": true,
           "status": "ok"
         },
         "macos/x86_64": {
           "path": "macos/x86_64/unecm",
-          "sha256": "06b1e0fe9574a140f7b7aab70155e3415e631c90be3184b33f396cdb9a2cf113",
-          "size": 22440,
+          "sha256": "f8591f040e00499216f4a363fc88dc7388d1f33abb1239d1e11cb9ffe90d9624",
+          "size": 32088,
           "executable": true,
           "status": "ok"
         },
         "windows/x86_64": {
           "path": "windows/x86_64/unecm.exe",
-          "sha256": "45f597a50d868f2fce11877f52983b2097cf6b9ac569c35122cc3fdc28d03705",
-          "size": 7680,
+          "sha256": "6309fa85e073eeb8cac2fd9cd9630daa0ce9af9444e48891796a3987eadb7b93",
+          "size": 186880,
           "executable": true,
           "status": "ok"
         }
       }
     },
     "xdelta3": {
-      "version": "3.2.0",
+      "version": "3.2.2",
       "license": "Apache-2.0",
       "upstream_repo": "https://github.com/jmacd/xdelta",
       "provenance": "upstream-release",
       "platforms": {
         "android/arm64-v8a": {
           "path": "android/arm64-v8a/xdelta3",
-          "sha256": "55977f2792800d646baa40ebde0c9959f5f25806d5f0e23edb0499c00158ccaf",
-          "size": 430592,
+          "sha256": "34a3bcc4708ecc45b70632ab4950c185fe2ad65ee175a51bc2bc73ff3115c3bc",
+          "size": 925408,
           "executable": true,
           "status": "ok",
-          "version": "3.2.2",
-          "note": "android build predates this manifest; not republished (upstream asset is dynamic)"
+          "note": "static aarch64 build from the xdelta3-3.2.2 source; the upstream linux-arm64 asset is dynamically linked and cannot run on Android"
         },
         "linux/arm64": {
           "path": "linux/arm64/xdelta3",
-          "sha256": "ae8e061fcd39379f2a5ac2c2790d257b44b231d9d7bc5c56ba2fa39abc9d5fcc",
-          "size": 149784,
+          "sha256": "55977f2792800d646baa40ebde0c9959f5f25806d5f0e23edb0499c00158ccaf",
+          "size": 430592,
           "executable": true,
           "status": "ok"
         },
         "linux/x86_64": {
           "path": "linux/x86_64/xdelta3",
-          "sha256": "0d38d86de5ab6bbc1adae531331d64585b5a09ce3604a5f090c27f71b6a64b23",
-          "size": 494384,
+          "sha256": "709508773841aa1e96d39e86b143c4aee496be8eb42a3185bf42fc480dc26ebd",
+          "size": 498624,
           "executable": true,
           "status": "ok"
         },
         "macos/arm64": {
           "path": "macos/arm64/xdelta3",
-          "sha256": "244a2643774155ab7dc563258a203674feafbbddc7f1f4a4f4486b00e78c1941",
-          "size": 374184,
+          "sha256": "3fdddeb62484b36397535ad2a0eb1aa4630353a5b0fd374b17cca5bab3704610",
+          "size": 374600,
           "executable": true,
-          "status": "ok",
-          "universal": true
+          "status": "ok"
         },
         "macos/x86_64": {
           "path": "macos/x86_64/xdelta3",
-          "sha256": "244a2643774155ab7dc563258a203674feafbbddc7f1f4a4f4486b00e78c1941",
-          "size": 374184,
+          "sha256": "4fbffa4353ddf163ae94b96dc45b1791937945741f1e17917e0dc8792a479b98",
+          "size": 450672,
           "executable": true,
-          "status": "ok",
-          "universal": true
+          "status": "ok"
         },
         "windows/x86_64": {
           "path": "windows/x86_64/xdelta3.exe",
-          "sha256": "53d90226615f217d3380c39892833311b4e24acd863e1ca01f14b5e772e2e6d0",
-          "size": 336896,
+          "sha256": "732980d52f9220dc81817ccdd0c295eadce8a0048a24c2a771a73f791ac824e9",
+          "size": 340992,
           "executable": true,
           "status": "ok"
         }

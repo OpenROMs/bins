@@ -57,7 +57,8 @@ build-* / update-*  ->  publish-sourceforge.yml  ->  one manifest PR  ->  verify
 * `publish-sourceforge.yml` — reusable workflow: uploads one artifact to
   SourceForge and opens/updates **one** manifest PR per run.
 * `fetch_android_bins.yml` — fetches/builds the Android arm64-v8a binaries.
-* `update-chdman.yml` — extracts chdman from the `@emmercm/chdman-*` npm packages.
+* `update-chdman.yml` — extracts chdman from `OpenROMs/chdman` release assets
+  (each download is checked against the asset's GitHub digest).
 * `update-binary.yml` — uploads a single operator-supplied binary.
 * `verify-sourceforge.yml` — re-downloads published binaries and checks hashes.
 * `check-versions.yml` / `check-all-versions.yml` — report newer upstream versions.
@@ -74,9 +75,9 @@ Store and are not tracked in this repository.
   `checksums.sha256`.
 * They do **not** prove the authenticity of the upstream project, that the
   binary was built from the claimed source, or that the SourceForge mirror was
-  not tampered with. npm integrity is verified only in `update-chdman.yml`
-  (the published tarball's `dist.integrity`); other tools are not verified
-  against an upstream registry.
+  not tampered with. `update-chdman.yml` verifies each release asset against the
+  digest published by the GitHub API; the other tools are not verified against
+  an upstream registry.
 
 ## 5. Required secrets
 
@@ -100,10 +101,13 @@ compared against SourceForge's published host-key fingerprints before use.
 
 ## 7. Known limitations
 
-* `chdman` is a legacy `npm-package` entry: no `package`/`dist_integrity` is
-  recorded in the manifest, so `validate_manifest.py --strict` warns about it.
-* The Android `xdelta3` entry is not rebuilt: the upstream linux-arm64 asset is
-  dynamically linked and would not run on Android.
+* The `android/arm64-v8a` entries for `ecm`, `unecm` and `xdelta3` are static
+  aarch64 builds: the Linux release assets are dynamically linked against glibc
+  and would not run on Android.
+* The `android/arm64-v8a` `chdman` entry is the last static MAME 0.289 build;
+  `OpenROMs/chdman` release binaries are dynamically linked, so that entry is
+  not republished by `fetch_android_bins.yml` until a static aarch64 build
+  exists upstream.
 
 ## License
 

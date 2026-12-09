@@ -3,10 +3,6 @@ name: Fetch Android ARM64 Binaries
 on:
   workflow_dispatch:
     inputs:
-      chdman_version:
-        description: "chdman npm version (e.g. 0.289.0)"
-        required: true
-        default: "0.289.0"
       maxcso_version:
         description: "maxcso npm version (e.g. 0.1130.16)"
         required: true
@@ -16,7 +12,7 @@ on:
         required: true
         default: "3.2.2"
       ecm_ref:
-        description: "kidoz/ecm git tag or commit SHA (e.g. v1.3.4)"
+        description: "OpenROMs/ecm git tag or commit SHA (e.g. v1.3.4)"
         required: true
         default: "v1.3.4"
       dry_run:
@@ -30,7 +26,7 @@ permissions:
   pull-requests: write
 
 env:
-  ECM_REPO: https://github.com/kidoz/ecm.git
+  ECM_REPO: https://github.com/OpenROMs/ecm.git
 
 jobs:
   resolve-ecm:
@@ -41,7 +37,6 @@ jobs:
     steps:
       - name: Validate Inputs
         env:
-          CHDMAN_VERSION: ${{ inputs.chdman_version }}
           MAXCSO_VERSION: ${{ inputs.maxcso_version }}
           XDELTA3_VERSION: ${{ inputs.xdelta3_version }}
           ECM_REF: ${{ inputs.ecm_ref }}
@@ -49,7 +44,7 @@ jobs:
           python3 - <<'PY'
           import os, re, sys
 
-          for name in ("CHDMAN_VERSION", "MAXCSO_VERSION", "XDELTA3_VERSION"):
+          for name in ("MAXCSO_VERSION", "XDELTA3_VERSION"):
               value = os.environ.get(name, "")
               if not re.fullmatch(r"[A-Za-z0-9._+-]{1,64}", value):
                   sys.exit(f"Invalid {name}: {value!r}")
@@ -84,23 +79,13 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        tool: [chdman, maxcso, xdelta3, ecm, unecm]
+        tool: [maxcso, xdelta3, ecm, unecm]
     steps:
       - name: Setup tools
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -q gcc-aarch64-linux-gnu tar curl file
-
-      - name: Fetch npm package (chdman)
-        if: matrix.tool == 'chdman'
-        env:
-          VERSION: ${{ inputs.chdman_version }}
-        run: |
-          mkdir -p artifact_dir
-          npm pack "@emmercm/chdman-linux-arm64@${VERSION}"
-          tar -xzf emmercm-chdman-linux-arm64-*.tgz
-          cp package/dist/chdman artifact_dir/chdman
-          rm -rf package emmercm-*.tgz
+          sudo apt-get install -y -q gcc-aarch64-linux-gnu g++-aarch64-linux-gnu \
+            cmake ninja-build tar curl unzip file
 
       - name: Fetch npm package (maxcso)
         if: matrix.tool == 'maxcso'
@@ -113,22 +98,32 @@ jobs:
           cp package/dist/maxcso artifact_dir/maxcso
           rm -rf package emmercm-*.tgz
 
-      - name: Fetch xdelta3 release asset
+      - name: Build static xdelta3
         if: matrix.tool == 'xdelta3'
         env:
           VERSION: ${{ inputs.xdelta3_version }}
         run: |
           mkdir -p artifact_dir
-          URL="https://github.com/jmacd/xdelta/releases/download/v${VERSION}/xdelta3-${VERSION}-linux-arm64.tar.gz"
-          curl --retry 5 -fL "$URL" -o xdelta3.tar.gz
-          tar -xzf xdelta3.tar.gz
-          cp "xdelta3-${VERSION}-linux-arm64/xdelta3" artifact_dir/xdelta3
+          URL="https://github.com/jmacd/xdelta/releases/download/v${VERSION}/xdelta3-${VERSION}.tar.gz"
+          curl --retry 5 -fL "$URL" -o xdelta3-src.tar.gz
+          mkdir -p xdelta3_src
+          tar -xzf xdelta3-src.tar.gz -C xdelta3_src --strip-components=1
+          cmake -S xdelta3_src -B xdelta3_build -G Ninja \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DCMAKE_SYSTEM_NAME=Linux -DCMAKE_SYSTEM_PROCESSOR=aarch64 \
+            -DCMAKE_C_COMPILER=aarch64-linux-gnu-gcc \
+            -DCMAKE_CXX_COMPILER=aarch64-linux-gnu-g++ \
+            -DCMAKE_C_FLAGS="-static -O2" -DCMAKE_CXX_FLAGS="-static -O2" \
+            -DCMAKE_EXE_LINKER_FLAGS="-static" \
+            -DXD3_BUILD_TESTS=OFF -DXD3_BUILD_LIB=OFF
+          cmake --build xdelta3_build --target xdelta3
+          cp xdelta3_build/xdelta3 artifact_dir/xdelta3
 
       - name: Checkout ecm at resolved commit
         if: matrix.tool == 'ecm' || matrix.tool == 'unecm'
         uses: actions/checkout@v4
         with:
-          repository: kidoz/ecm
+          repository: OpenROMs/ecm
           ref: ${{ needs.resolve-ecm.outputs.source_commit }}
           path: ecm_src
           fetch-depth: 0
@@ -138,7 +133,7 @@ jobs:
         env:
           TOOL: ${{ matrix.tool }}
         run: |
-          VER=$(git -C ecm_src describe --tags --always)
+          VER=$(git -C ecm_src describe --tags --always | sed "s/^v//")
           sed "s/@VERSION@/${VER}/" ecm_src/include/version.h.in > ecm_src/include/version.h
           mkdir -p artifact_dir
           aarch64-linux-gnu-gcc -std=c2x -O2 -pthread -static \
@@ -182,9 +177,6 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - tool: chdman
-            source_commit: ""
-            source_ref: ""
           - tool: maxcso
             source_commit: ""
             source_ref: ""
@@ -194,9 +186,12 @@ jobs:
           - tool: unecm
             source_commit: ${{ needs.resolve-ecm.outputs.source_commit }}
             source_ref: ${{ inputs.ecm_ref }}
-    # xdelta3 is intentionally absent: the upstream linux-arm64 release asset is
-    # dynamically linked, so it would not run on Android. Its existing manifest
-    # entry is left untouched (see the platform note in manifest.json).
+          - tool: xdelta3
+            source_commit: ""
+            source_ref: v${{ inputs.xdelta3_version }}
+    # chdman is intentionally absent: OpenROMs/chdman ships dynamically linked
+    # release binaries, so the retained Android entry stays at its last static
+    # build (see the platform note in manifest.json).
     uses: ./.github/workflows/publish-sourceforge.yml
     with:
       os: android

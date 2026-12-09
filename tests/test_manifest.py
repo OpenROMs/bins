@@ -234,12 +234,13 @@ def test_live_manifest_tracks_only_core_tools():
     }
 
 
-def test_live_ecm_documents_skipped_version_check():
+def test_live_ecm_tracks_upstream_version_check():
     with open(MANIFEST_PATH, "r", encoding="utf-8") as f:
         manifest = json.load(f)
     ecm = manifest["tools"]["ecm"]
-    assert ecm["version_check"] == "skip"
-    assert ecm.get("note")
+    assert ecm.get("version_check") != "skip"
+    assert ecm["upstream_repo"] == "https://github.com/OpenROMs/ecm"
+    assert manifest["tools"]["unecm"]["upstream_repo"] == ecm["upstream_repo"]
 
 
 def test_live_maxcso_version_matches_shipped_binary():
