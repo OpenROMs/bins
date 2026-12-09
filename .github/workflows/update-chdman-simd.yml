@@ -1,0 +1,197 @@
+name: Update chdman-simd
+
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: "OpenROMs/chdman-simd release tag e.g. v1.0.0"
+        required: true
+        default: "v1.0.0"
+      dry_run:
+        description: "Dry run publish to SourceForge"
+        type: boolean
+        required: false
+        default: true
+
+permissions:
+  contents: write
+  pull-requests: write
+
+env:
+  CHDMAN_SIMD_REPO: OpenROMs/chdman-simd
+
+jobs:
+  resolve-release:
+    name: Resolve ${{ inputs.ref }}
+    runs-on: ubuntu-22.04
+    outputs:
+      version: ${{ steps.resolve.outputs.version }}
+      source_commit: ${{ steps.resolve.outputs.source_commit }}
+    steps:
+      - name: Resolve tag, commit and asset digests
+        id: resolve
+        env:
+          REF: ${{ inputs.ref }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import json, os, re, sys, urllib.request
+
+          ref = os.environ["REF"].strip()
+          if not re.fullmatch(r"v?\d+\.\d+\.\d+", ref):
+              sys.exit(f"Invalid ref {ref!r}; expected a release tag like v1.0.0")
+
+          repo = os.environ["CHDMAN_SIMD_REPO"]
+          token = os.environ["GH_TOKEN"]
+
+          def api(url):
+              req = urllib.request.Request(url, headers={
+                  "Authorization": f"Bearer {token}",
+                  "Accept": "application/vnd.github+json",
+                  "User-Agent": "openrom-bins-update-chdman-simd",
+              })
+              with urllib.request.urlopen(req, timeout=60) as r:
+                  return json.load(r)
+
+          tag = ref if ref.startswith("v") else f"v{ref}"
+          release = api(f"https://api.github.com/repos/{repo}/releases/tags/{tag}")
+
+          assets = {a["name"]: a.get("digest") or "" for a in release.get("assets", [])}
+          if not assets:
+              sys.exit(f"{repo} {tag} has no release assets")
+
+          ref_obj = api(f"https://api.github.com/repos/{repo}/git/ref/tags/{tag}")
+          commit = ref_obj["object"]
+          if commit["type"] == "tag":
+              commit = api(commit["url"])["object"]
+
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              f.write(f"version={tag.lstrip('v')}\n")
+              f.write(f"source_commit={commit['sha']}\n")
+
+          print(f"{repo} {tag} -> commit {commit['sha']}")
+          for name, digest in sorted(assets.items()):
+              print(f"  {name} {digest}")
+          PY
+
+  extract:
+    name: Extract chdman-simd (${{ matrix.target.os }}/${{ matrix.target.arch }})
+    needs: resolve-release
+    runs-on: ubuntu-22.04
+    strategy:
+      fail-fast: false
+      matrix:
+        target:
+          - os: linux
+            arch: x86_64
+            asset: chdman-simd-{version}-linux-x86_64.tar.gz
+            filename: chdman-simd
+          - os: macos
+            arch: x86_64
+            asset: chdman-simd-{version}-macos-x86_64.tar.gz
+            filename: chdman-simd
+          - os: windows
+            arch: x86_64
+            asset: chdman-simd-{version}-windows-x86_64.zip
+            filename: chdman-simd.exe
+
+    steps:
+      - name: Download, verify & extract release asset
+        env:
+          REF: ${{ inputs.ref }}
+          ASSET: ${{ matrix.target.asset }}
+          FILENAME: ${{ matrix.target.filename }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, os, subprocess, sys, urllib.request
+
+          repo = os.environ["CHDMAN_SIMD_REPO"]
+          ref = os.environ["REF"]
+          tag = ref if ref.startswith("v") else f"v{ref}"
+          asset_name = os.environ["ASSET"].format(version=tag.lstrip("v"))
+          filename = os.environ["FILENAME"]
+          token = os.environ["GH_TOKEN"]
+
+          def api(url):
+              req = urllib.request.Request(url, headers={
+                  "Authorization": f"Bearer {token}",
+                  "Accept": "application/vnd.github+json",
+                  "User-Agent": "openrom-bins-update-chdman-simd",
+              })
+              with urllib.request.urlopen(req, timeout=60) as r:
+                  return json.load(r)
+
+          release = api(f"https://api.github.com/repos/{repo}/releases/tags/{tag}")
+          asset = next((a for a in release["assets"] if a["name"] == asset_name), None)
+          if asset is None:
+              sys.exit(f"{tag} has no asset {asset_name}")
+          expected = (asset.get("digest") or "").removeprefix("sha256:")
+          if not expected:
+              sys.exit(f"{asset_name} has no published digest; refusing to continue")
+
+          subprocess.check_call([
+              "curl", "--retry", "5", "-fL",
+              "-H", f"Authorization: Bearer {token}",
+              "-H", "Accept: application/octet-stream",
+              asset["url"], "-o", asset_name,
+          ])
+
+          with open(asset_name, "rb") as f:
+              actual = hashlib.sha256(f.read()).hexdigest()
+          print(f"{asset_name} sha256 {actual}")
+          if actual != expected:
+              sys.exit(f"Digest mismatch for {asset_name}: {actual} != {expected}")
+
+          if asset_name.endswith(".zip"):
+              subprocess.check_call(["unzip", "-qo", asset_name, "-d", "extracted"])
+          else:
+              subprocess.check_call(["tar", "-xzf", asset_name, "-C", "extracted"])
+
+          matches = [
+              os.path.join(root, filename)
+              for root, _, files in os.walk("extracted")
+              if filename in files
+          ]
+          if len(matches) != 1:
+              sys.exit(f"expected exactly one {filename} in {asset_name}, found {matches}")
+
+          os.makedirs("artifact_dir", exist_ok=True)
+          target = os.path.join("artifact_dir", filename)
+          os.replace(matches[0], target)
+          os.chmod(target, 0o755)
+          print(subprocess.check_output(["ls", "-l", target]).decode())
+          PY
+
+      - name: Upload Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: chdman-simd-${{ matrix.target.os }}-${{ matrix.target.arch }}
+          path: artifact_dir/${{ matrix.target.filename }}
+          if-no-files-found: error
+
+  publish:
+    name: Publish chdman-simd (${{ matrix.target.os }}/${{ matrix.target.arch }})
+    needs: [resolve-release, extract]
+    strategy:
+      fail-fast: false
+      matrix:
+        target:
+          - os: linux
+            arch: x86_64
+          - os: macos
+            arch: x86_64
+          - os: windows
+            arch: x86_64
+    uses: ./.github/workflows/publish-sourceforge.yml
+    with:
+      os: ${{ matrix.target.os }}
+      arch: ${{ matrix.target.arch }}
+      tool: chdman-simd
+      artifact_name: chdman-simd-${{ matrix.target.os }}-${{ matrix.target.arch }}
+      version: ${{ needs.resolve-release.outputs.version }}
+      source_ref: ${{ inputs.ref }}
+      source_commit: ${{ needs.resolve-release.outputs.source_commit }}
+      toolchain: "OpenROMs/chdman-simd release asset"
+      build_flavor: release-extract
+      dry_run: ${{ inputs.dry_run }}

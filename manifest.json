@@ -54,6 +54,42 @@
       "source_ref": "v1.0.0",
       "note": "standalone MAME 0.289 extraction; the binary reports 'mame0289 (91ef595, standalone extraction)'"
     },
+    "chdman-simd": {
+      "version": "1.0.0",
+      "license": "GPL-2.0-or-later OR BSD-3-Clause",
+      "upstream_repo": "https://github.com/OpenROMs/chdman-simd",
+      "provenance": "upstream-release",
+      "platforms": {
+        "linux/x86_64": {
+          "path": "linux/x86_64/chdman-simd",
+          "sha256": "a66e1a1e98cdba628e00f7b99aacdaafc9820def25040537d1560ebc73efe1b1",
+          "size": 2854912,
+          "executable": true,
+          "status": "ok",
+          "note": "optional SIMD-accelerated chdman; x86_64 only"
+        },
+        "macos/x86_64": {
+          "path": "macos/x86_64/chdman-simd",
+          "sha256": "83294c9c7963e4943831b7adbc9bad949e346b3b9e610105b7c2f212c55c805c",
+          "size": 2475280,
+          "executable": true,
+          "status": "ok",
+          "note": "optional SIMD-accelerated chdman; x86_64 only"
+        },
+        "windows/x86_64": {
+          "path": "windows/x86_64/chdman-simd.exe",
+          "sha256": "55220ccb6bd5ad1842763cb96a4c399781dc1ddb4d33bc319d63f2ab721bfc9d",
+          "size": 1672704,
+          "executable": true,
+          "status": "ok",
+          "note": "optional SIMD-accelerated chdman; x86_64 only"
+        }
+      },
+      "source_ref": "v1.0.0",
+      "source_commit": "fe0b45ac6959daa293aada53a51376195721deb9",
+      "toolchain": "GCC 13.3.0, Clang 16.0.0, MSVC 19.44",
+      "note": "opt-in Turbo CHD backend for OpenROM SIMD Mode; never part of the default/minimal install and not published for ARM64"
+    },
     "ecm": {
       "version": "1.3.4",
       "license": "GPL-2.0-only",

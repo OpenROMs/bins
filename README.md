@@ -59,6 +59,9 @@ build-* / update-*  ->  publish-sourceforge.yml  ->  one manifest PR  ->  verify
 * `fetch_android_bins.yml` — fetches/builds the Android arm64-v8a binaries.
 * `update-chdman.yml` — extracts chdman from `OpenROMs/chdman` release assets
   (each download is checked against the asset's GitHub digest).
+* `update-chdman-simd.yml` — publishes the optional x86_64 `chdman-simd`
+  asset from `OpenROMs/chdman-simd` releases. It is never part of the default
+  six-tool set and has no ARM64 entry.
 * `update-binary.yml` — uploads a single operator-supplied binary.
 * `verify-sourceforge.yml` — re-downloads published binaries and checks hashes.
 * `check-versions.yml` / `check-all-versions.yml` — report newer upstream versions.
@@ -66,7 +69,9 @@ build-* / update-*  ->  publish-sourceforge.yml  ->  one manifest PR  ->  verify
 * `purge-history.yml` — removes accidentally committed binary paths from history.
 
 Specialized tools are maintained as `.orplug` plugins in the OpenROM Extension
-Store and are not tracked in this repository.
+Store and are not tracked in this repository. `chdman-simd` is the one optional
+x86_64 asset tracked here because OpenROM's opt-in SIMD Mode needs a stable,
+checksummed download; default and ARM64 installs never request it.
 
 ## 4. Trust model
 
