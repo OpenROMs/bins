@@ -29,10 +29,10 @@ def test_update_manifest_entry_script(tmp_path):
 
     cmd = [
         "python3", str(scripts_dir / "update_manifest_entry.py"),
-        "--tool", "nodtool",
+        "--tool", "nintool",
         "--os", "linux",
         "--arch", "x86_64",
-        "--file-path", "linux/x86_64/nodtool",
+        "--file-path", "linux/x86_64/nintool",
         "--sha256", dummy_sha,
         "--size", "123456",
         "--version", "2.0.0-alpha.13",
@@ -50,7 +50,7 @@ def test_update_manifest_entry_script(tmp_path):
     with open(tmp_repo / "manifest.json", "r", encoding="utf-8") as f:
         updated_manifest = json.load(f)
 
-    tool = updated_manifest["tools"]["nodtool"]
+    tool = updated_manifest["tools"]["nintool"]
     assert tool["version"] == "2.0.0-alpha.13"
     assert tool["source_ref"] == "v2.0.0-alpha.13"
     assert tool["source_commit"] == "a" * 40
@@ -115,8 +115,8 @@ def _valid_inputs(**overrides):
 @pytest.mark.parametrize(
     "overrides",
     [
-        {"IN_OS": "linux", "IN_ARCH": "arm64", "IN_TOOL": "nodtool",
-         "IN_ARTIFACT": "nodtool-linux-arm64"},
+        {"IN_OS": "linux", "IN_ARCH": "arm64", "IN_TOOL": "nintool",
+         "IN_ARTIFACT": "nintool-linux-arm64"},
         {"IN_OS": "android", "IN_ARCH": "arm64-v8a", "IN_TOOL": "chdman",
          "IN_ARTIFACT": "android-chdman"},
         {"IN_OS": "macos", "IN_ARCH": "arm64", "IN_TOOL": "xdelta3",
@@ -192,7 +192,7 @@ def _run_artifact_checker(tmp_path, files, tool, os_name, arch):
     "files,tool,os_name,arch",
     [
         (["chdman"], "chdman", "android", "arm64-v8a"),
-        (["nodtool"], "nodtool", "linux", "arm64"),
+        (["nintool"], "nintool", "linux", "arm64"),
         (["xdelta3"], "xdelta3", "linux", "x86_64"),
     ],
 )
@@ -205,7 +205,7 @@ def test_artifact_checker_accepts_single_file(tmp_path, files, tool, os_name, ar
     "files,tool,os_name,arch",
     [
         ([], "chdman", "linux", "x86_64"),                       # zero files
-        (["chdman", "nodtool"], "chdman", "linux", "x86_64"),    # two files
+        (["chdman", "nintool"], "chdman", "linux", "x86_64"),    # two files
         (["chdman"], "chdman", "windows", "x86_64"),             # windows no .exe
         (["notchdman"], "chdman", "linux", "x86_64"),            # manifest mismatch
     ],
@@ -244,10 +244,10 @@ def _setup_update_repo(tmp_path):
 
 def _run_update_entry(scripts_dir, tmp_repo, **overrides):
     args = {
-        "--tool": "nodtool",
+        "--tool": "nintool",
         "--os": "linux",
         "--arch": "x86_64",
-        "--file-path": "linux/x86_64/nodtool",
+        "--file-path": "linux/x86_64/nintool",
         "--sha256": "1" * 64,
         "--size": "123456",
         "--built-at": "2026-01-01T00:00:00Z",
@@ -266,7 +266,7 @@ def _run_update_entry(scripts_dir, tmp_repo, **overrides):
         {"--sha256": "a" * 63},                                  # short sha256
         {"--size": "0"},                                         # size zero
         {"--size": "-5"},                                        # negative size
-        {"--file-path": "macos/arm64/nodtool"},                  # os/arch mismatch
+        {"--file-path": "macos/arm64/nintool"},                  # os/arch mismatch
         {"--file-path": "linux/x86_64/.."},                      # path traversal
         {"--file-path": "linux/x86_64/../evil"},                 # path traversal
         {"--file-path": "linux/x86_64"},                         # too few segments

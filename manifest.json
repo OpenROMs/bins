@@ -194,44 +194,46 @@
         }
       }
     },
-    "nodtool": {
-      "version": "2.0.0-alpha.12",
-      "license": "MIT OR Apache-2.0",
-      "upstream_repo": "https://github.com/encounter/nod",
+    "nintool": {
+      "version": "1.0.1",
+      "license": "GPL-2.0-or-later",
+      "upstream_repo": "https://github.com/OpenROMs/nintool",
       "provenance": "upstream-release",
+      "source_ref": "v1.0.1",
+      "note": "replaces nodtool; C++17 GameCube/Wii toolkit with a native RVZ/WIA/GCZ writer and a nodtool-compatible `convert` CLI",
       "platforms": {
-        "linux/arm64": {
-          "path": "linux/arm64/nodtool",
-          "sha256": "33e801c0e4aee7e714ad84e89521f50e2f79005571b9d4779b695e44ea21ff99",
-          "size": 3191480,
+        "linux/x86_64": {
+          "path": "linux/x86_64/nintool",
+          "sha256": "5d2a71b213ecb4124063b4ebf41a1ae74765e58494e8221e197b96f9cca13ac8",
+          "size": 9101624,
           "executable": true,
           "status": "ok"
         },
-        "linux/x86_64": {
-          "path": "linux/x86_64/nodtool",
-          "sha256": "ee8345c004248eb82a86dd0c6068e0fcf3dc75baf68d18fe949bf4589822f5a5",
-          "size": 3585448,
+        "linux/arm64": {
+          "path": "linux/arm64/nintool",
+          "sha256": "739de509076d002d94258a1361db3d57063970d538fd6d78942838818d44b8eb",
+          "size": 8954968,
           "executable": true,
           "status": "ok"
         },
         "macos/arm64": {
-          "path": "macos/arm64/nodtool",
-          "sha256": "524c0b27c0c4289e435df4474d288ea7e63d6a34814cc7c650231688dd1e53b4",
-          "size": 3481936,
+          "path": "macos/arm64/nintool",
+          "sha256": "58595b4d3917c2a97bf92a09a2998f771b2cc7c79d7ecd2c8f7890b2c721739a",
+          "size": 8672712,
           "executable": true,
           "status": "ok"
         },
         "macos/x86_64": {
-          "path": "macos/x86_64/nodtool",
-          "sha256": "d1e7ba904c2e557fafbd3bf2d9b75a7901a2bf1568c0fb3a505fca0f30b0a833",
-          "size": 3791192,
+          "path": "macos/x86_64/nintool",
+          "sha256": "10add3887826bdad944001b269887dbb0c71a9e7f35bb90dc055e7b46aecc1cc",
+          "size": 9351280,
           "executable": true,
           "status": "ok"
         },
         "windows/x86_64": {
-          "path": "windows/x86_64/nodtool.exe",
-          "sha256": "f65de62c44f0ad5d179eff85bd1e92099713ffacbf717f651fb761129a25c7bc",
-          "size": 3399168,
+          "path": "windows/x86_64/nintool.exe",
+          "sha256": "de81079ade595d02d6a372860aeb8334fd6529c1aec9f513f5072b14e9501c2d",
+          "size": 6720512,
           "executable": true,
           "status": "ok"
         }

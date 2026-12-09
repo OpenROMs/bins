@@ -14,7 +14,7 @@ on:
       tool:
         required: true
         type: string
-        description: "Tool canonical key e.g. chdman, maxcso, nodtool"
+        description: "Tool canonical key e.g. chdman, maxcso, nintool"
       artifact_name:
         required: true
         type: string
