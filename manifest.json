@@ -195,49 +195,50 @@
       }
     },
     "nintool": {
-      "version": "1.0.1",
+      "version": "1.0.2",
       "license": "GPL-2.0-or-later",
       "upstream_repo": "https://github.com/OpenROMs/nintool",
       "provenance": "upstream-release",
-      "source_ref": "v1.0.1",
+      "source_ref": "v1.0.2",
       "note": "replaces nodtool; C++17 GameCube/Wii toolkit with a native RVZ/WIA/GCZ writer and a nodtool-compatible `convert` CLI",
       "platforms": {
         "linux/x86_64": {
           "path": "linux/x86_64/nintool",
-          "sha256": "5d2a71b213ecb4124063b4ebf41a1ae74765e58494e8221e197b96f9cca13ac8",
+          "sha256": "5128ab695646f11adf628b8b84433abd59ce2081bccaec6ce91b5c9f0bffbda4",
           "size": 9101624,
           "executable": true,
           "status": "ok"
         },
         "linux/arm64": {
           "path": "linux/arm64/nintool",
-          "sha256": "739de509076d002d94258a1361db3d57063970d538fd6d78942838818d44b8eb",
+          "sha256": "96c158f97b754a2558dfe98f04e3e63f1c6d905475d8bcfa6764d20378c5b37e",
           "size": 8954968,
           "executable": true,
           "status": "ok"
         },
         "macos/arm64": {
           "path": "macos/arm64/nintool",
-          "sha256": "58595b4d3917c2a97bf92a09a2998f771b2cc7c79d7ecd2c8f7890b2c721739a",
-          "size": 8672712,
+          "sha256": "038ee2eebd8687fb2df8a030cc19a086223d409ad189302788c42b22a38fea60",
+          "size": 8672728,
           "executable": true,
           "status": "ok"
         },
         "macos/x86_64": {
           "path": "macos/x86_64/nintool",
-          "sha256": "10add3887826bdad944001b269887dbb0c71a9e7f35bb90dc055e7b46aecc1cc",
-          "size": 9351280,
+          "sha256": "d0ccedeaf214430663cd372c0e1cb9d4565bd73e46d5dcaa60ac3e95ae08cc85",
+          "size": 9268592,
           "executable": true,
           "status": "ok"
         },
         "windows/x86_64": {
           "path": "windows/x86_64/nintool.exe",
-          "sha256": "de81079ade595d02d6a372860aeb8334fd6529c1aec9f513f5072b14e9501c2d",
-          "size": 6720512,
+          "sha256": "10c3e70a409a87e8d46a2ccef92fca7d2c845adbf858564ae911ee39061422a8",
+          "size": 6679040,
           "executable": true,
           "status": "ok"
         }
-      }
+      },
+      "source_commit": "c18829ebef836a5ccdfbbe2398ef110a763e14ee"
     },
     "unecm": {
       "license": "GPL-2.0-only",
